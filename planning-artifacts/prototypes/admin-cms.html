@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin CMS - Create Lesson - VibeEngineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a14;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        /* Admin Header */
+        .admin-header {
+            background: #1a1a2e;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #a78bfa 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .admin-badge {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-left: 12px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #a78bfa 0%, #8b5cf6 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(167, 139, 250, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Layout */
+        .admin-container {
+            display: grid;
+            grid-template-columns: 300px 1fr 400px;
+            height: calc(100vh - 65px);
+            gap: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar {
+            background: #1a1a2e;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .main-content {
+            background: #0a0a14;
+            padding: 32px;
+            overflow-y: auto;
+        }
+
+        .preview-panel {
+            background: #1a1a2e;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        /* Sidebar */
+        .sidebar h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #808080;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #c0c0c0;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: #e0e0e0;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #a78bfa;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .tag-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            min-height: 42px;
+        }
+
+        .tag {
+            background: rgba(167, 139, 250, 0.2);
+            color: #a78bfa;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tag-remove {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Main Content - Tabs */
+        .content-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            color: #808080;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: #a78bfa;
+            border-bottom-color: #a78bfa;
+        }
+
+        .tab:hover {
+            color: #c0c0c0;
+        }
+
+        /* Content Editor */
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .editor-toolbar {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px 8px 0 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: none;
+        }
+
+        .toolbar-btn {
+            background: transparent;
+            border: none;
+            color: #c0c0c0;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .toolbar-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .rich-editor {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0 0 8px 8px;
+            padding: 16px;
+            min-height: 300px;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        /* Code Editor */
+        .code-editor {
+            background: #0f0f1a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 300px;
+            color: #e0e0e0;
+        }
+
+        /* Video Upload */
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 48px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .upload-area:hover {
+            border-color: #a78bfa;
+            background: rgba(167, 139, 250, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .upload-text {
+            font-size: 14px;
+            color: #a0a0a0;
+        }
+
+        /* Exercise Builder */
+        .exercise-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .exercise-type {
+            background: rgba(96, 165, 250, 0.2);
+            color: #60a5fa;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .btn-icon {
+            background: transparent;
+            border: none;
+            color: #808080;
+            cursor: pointer;
+            padding: 4px;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        .btn-icon:hover {
+            color: #ef4444;
+        }
+
+        /* Preview Panel */
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .preview-header h3 {
+            font-size: 18px;
+        }
+
+        .preview-content {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .preview-meta {
+            font-size: 13px;
+            color: #808080;
+            margin-bottom: 16px;
+        }
+
+        .preview-title {
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .preview-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #c0c0c0;
+        }
+
+        /* Responsive */
+        @media (max-width: 1400px) {
+            .admin-container {
+                grid-template-columns: 250px 1fr;
+            }
+
+            .preview-panel {
+                display: none;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .admin-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Header -->
+    <div class="admin-header">
+        <div style="display: flex; align-items: center;">
+            <div class="logo">VibeEngineer</div>
+            <span class="admin-badge">Admin</span>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-secondary">Preview</button>
+            <button class="btn btn-primary">Save Draft</button>
+            <button class="btn btn-success">Publish Lesson</button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="admin-container">
+        <!-- Left Sidebar: Metadata -->
+        <div class="sidebar">
+            <h3>Lesson Metadata</h3>
+
+            <div class="form-group">
+                <label class="form-label">Title *</label>
+                <input type="text" class="form-input" value="React State Management" placeholder="Enter lesson title">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Track *</label>
+                <select class="form-select">
+                    <option>Full-Stack Development</option>
+                    <option>iOS Development</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Module *</label>
+                <select class="form-select">
+                    <option>Module 1: Foundations</option>
+                    <option>Module 2: Web Engineering</option>
+                    <option>Module 3: System Design</option>
+                    <option>Module 4: Advanced Architecture</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Sequence Number</label>
+                <input type="number" class="form-input" value="5" placeholder="5">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Duration (minutes) *</label>
+                <input type="number" class="form-input" value="45" placeholder="45">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Difficulty</label>
+                <select class="form-select">
+                    <option>Beginner</option>
+                    <option selected>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Tags</label>
+                <div class="tag-input">
+                    <span class="tag">React <span class="tag-remove">×</span></span>
+                    <span class="tag">State <span class="tag-remove">×</span></span>
+                    <span class="tag">Hooks <span class="tag-remove">×</span></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Status</label>
+                <select class="form-select">
+                    <option>Draft</option>
+                    <option>Published</option>
+                    <option>Archived</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                    <input type="checkbox" style="width: 18px; height: 18px;">
+                    <span class="form-label" style="margin: 0;">Free Lesson</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Main Content: Editor -->
+        <div class="main-content">
+            <div class="content-tabs">
+                <button class="tab active">Content</button>
+                <button class="tab">Video</button>
+                <button class="tab">Code</button>
+                <button class="tab">Exercises</button>
+                <button class="tab">Resources</button>
+            </div>
+
+            <!-- Content Tab -->
+            <div class="tab-content">
+                <h2 class="section-title">Lesson Content</h2>
+
+                <div class="form-group">
+                    <label class="form-label">Learning Objectives</label>
+                    <textarea class="form-textarea" placeholder="What will students learn?">- Understand React state fundamentals&#10;- Master the useState hook&#10;- Learn functional update patterns&#10;- Handle complex state objects</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Written Content</label>
+                    <div class="editor-toolbar">
+                        <button class="toolbar-btn"><strong>B</strong></button>
+                        <button class="toolbar-btn"><em>I</em></button>
+                        <button class="toolbar-btn">H1</button>
+                        <button class="toolbar-btn">H2</button>
+                        <button class="toolbar-btn">• List</button>
+                        <button class="toolbar-btn">&lt;/&gt; Code</button>
+                        <button class="toolbar-btn">🔗 Link</button>
+                        <button class="toolbar-btn">📷 Image</button>
+                    </div>
+                    <div class="rich-editor" contenteditable="true">
+                        <h2>Understanding React State</h2>
+                        <p>State is the heart of React applications. It represents data that changes over time and triggers re-renders when updated. In this lesson, we'll explore the <code>useState</code> hook and best practices for managing component state.</p>
+                        
+                        <h3>Key Concepts</h3>
+                        <p><strong>Immutability:</strong> Never mutate state directly. Always create new objects/arrays when updating state.</p>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 32px;">
+                    <label class="form-label">Video Upload</label>
+                    <div class="upload-area">
+                        <div class="upload-icon">📹</div>
+                        <div class="upload-text">
+                            <strong>Click to upload video</strong> or drag and drop<br>
+                            <span style="font-size: 12px;">MP4, MOV, or WebM (max 2GB)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Video URL (Alternative)</label>
+                    <input type="text" class="form-input" placeholder="https://stream.cloudflare.com/...">
+                    <p style="font-size: 12px; color: #808080; margin-top: 4px;">Or paste Cloudflare Stream / Vimeo URL</p>
+                </div>
+
+                <div class="form-group" style="margin-top: 32px;">
+                    <label class="form-label">Starter Code</label>
+                    <div style="margin-bottom: 8px; font-size: 13px; color: #a0a0a0;">
+                        Language: <select style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #e0e0e0; padding: 4px 8px; border-radius: 4px;">
+                            <option>JavaScript</option>
+                            <option>TypeScript</option>
+                            <option>Swift</option>
+                        </select>
+                    </div>
+                    <div class="code-editor">
+<span style="color: #c792ea;">import</span> React, { useState } <span style="color: #c792ea;">from</span> <span style="color: #c3e88d;">'react'</span>
+
+<span style="color: #c792ea;">export</span> <span style="color: #c792ea;">function</span> <span style="color: #82aaff;">Counter</span>() {
+  <span style="color: #c792ea;">const</span> [count, setCount] = <span style="color: #82aaff;">useState</span>(<span style="color: #c3e88d;">0</span>)
+
+  <span style="color: #c792ea;">return</span> (
+    <span style="color: #c3e88d;">&lt;div&gt;</span>
+      <span style="color: #c3e88d;">&lt;h1&gt;Count: {count}&lt;/h1&gt;</span>
+      <span style="color: #c3e88d;">&lt;button onClick={() => setCount(count + 1)}&gt;</span>
+        Increment
+      <span style="color: #c3e88d;">&lt;/button&gt;</span>
+    <span style="color: #c3e88d;">&lt;/div&gt;</span>
+  )
+}
+                    </div>
+                </div>
+
+                <div style="margin-top: 32px;">
+                    <h3 class="section-title">Exercises</h3>
+                    
+                    <div class="exercise-card">
+                        <div class="exercise-header">
+                            <div>
+                                <span class="exercise-type">Coding Challenge</span>
+                                <span style="margin-left: 12px; font-weight: 600;">Exercise 1: Implement Counter with Reset</span>
+                            </div>
+                            <div>
+                                <button class="btn-icon">↑</button>
+                                <button class="btn-icon">↓</button>
+                                <button class="btn-icon">✕</button>
+                            </div>
+                        </div>
+                        <div style="font-size: 14px; color: #a0a0a0;">
+                            Add a reset button that sets the count back to 0. Use functional updates.
+                        </div>
+                    </div>
+
+                    <div class="exercise-card">
+                        <div class="exercise-header">
+                            <div>
+                                <span class="exercise-type" style="background: rgba(167, 139, 250, 0.2); color: #a78bfa;">Quiz</span>
+                                <span style="margin-left: 12px; font-weight: 600;">Exercise 2: State Update Quiz</span>
+                            </div>
+                            <div>
+                                <button class="btn-icon">↑</button>
+                                <button class="btn-icon">↓</button>
+                                <button class="btn-icon">✕</button>
+                            </div>
+                        </div>
+                        <div style="font-size: 14px; color: #a0a0a0;">
+                            Multiple choice: When should you use functional updates with useState?
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary" style="margin-top: 16px;">+ Add Exercise</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Preview -->
+        <div class="preview-panel">
+            <div class="preview-header">
+                <h3>Student Preview</h3>
+                <button class="btn-icon" style="font-size: 20px;">↻</button>
+            </div>
+
+            <div class="preview-content">
+                <div class="preview-meta">
+                    Lesson 5 • Module 2: Web Engineering • 45 min
+                </div>
+                <h2 class="preview-title">React State Management</h2>
+                
+                <div class="preview-text">
+                    <p><strong>Learning Objectives:</strong></p>
+                    <ul style="margin-left: 20px; margin-bottom: 16px;">
+                        <li>Understand React state fundamentals</li>
+                        <li>Master the useState hook</li>
+                        <li>Learn functional update patterns</li>
+                        <li>Handle complex state objects</li>
+                    </ul>
+
+                    <p>State is the heart of React applications. It represents data that changes over time and triggers re-renders when updated...</p>
+                </div>
+
+                <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <div style="font-size: 13px; color: #808080; margin-bottom: 8px;">Tags</div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <span class="tag">React</span>
+                        <span class="tag">State</span>
+                        <span class="tag">Hooks</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

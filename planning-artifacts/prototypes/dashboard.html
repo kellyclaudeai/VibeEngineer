@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - VibeEngineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a14;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1a1a2e;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #a78bfa 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #c0c0c0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #a78bfa;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 48px 0 32px;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #a0a0a0;
+            font-size: 16px;
+        }
+
+        /* Continue Learning Section */
+        .continue-section {
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.15) 0%, rgba(96, 165, 250, 0.15) 100%);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 48px;
+        }
+
+        .continue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .continue-header h2 {
+            font-size: 24px;
+        }
+
+        .btn {
+            background: linear-gradient(90deg, #a78bfa 0%, #8b5cf6 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(167, 139, 250, 0.3);
+        }
+
+        .lesson-preview {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .lesson-thumbnail {
+            width: 200px;
+            height: 112px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #2a2a3e 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .lesson-info h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .lesson-meta {
+            display: flex;
+            gap: 16px;
+            color: #a0a0a0;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar-horizontal {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-fill-horizontal {
+            height: 100%;
+            background: linear-gradient(90deg, #a78bfa 0%, #60a5fa 100%);
+            width: 35%;
+            border-radius: 4px;
+        }
+
+        /* Tracks Section */
+        .section {
+            margin-bottom: 64px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+        }
+
+        .view-all {
+            color: #a78bfa;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        .tracks-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .track-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .track-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(167, 139, 250, 0.5);
+            box-shadow: 0 12px 40px rgba(167, 139, 250, 0.2);
+        }
+
+        .track-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .track-icon {
+            font-size: 40px;
+        }
+
+        .track-badge {
+            background: rgba(167, 139, 250, 0.2);
+            color: #a78bfa;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .track-card h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .track-description {
+            color: #a0a0a0;
+            font-size: 14px;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .track-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #808080;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-section {
+            margin-top: 24px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .progress-percentage {
+            color: #a78bfa;
+            font-weight: 600;
+        }
+
+        /* Recent Activity */
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .activity-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(167, 139, 250, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .activity-meta {
+            font-size: 14px;
+            color: #808080;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .tracks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lesson-preview {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .track-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo">VibeEngineer</div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Dashboard</a></li>
+                <li><a href="#">Curriculum</a></li>
+                <li><a href="#">Progress</a></li>
+                <li><a href="#">Community</a></li>
+            </ul>
+            <div class="user-menu">
+                <div class="avatar">AZ</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Welcome back, Alex! 👋</h1>
+            <p>You've completed 14 lessons this month. Keep up the great work!</p>
+        </div>
+
+        <!-- Continue Learning -->
+        <div class="continue-section">
+            <div class="continue-header">
+                <h2>Continue Where You Left Off</h2>
+                <button class="btn">Resume Lesson →</button>
+            </div>
+            <div class="lesson-preview">
+                <div class="lesson-thumbnail">🎯</div>
+                <div class="lesson-info" style="flex: 1;">
+                    <h3>Lesson 5: React State Management</h3>
+                    <div class="lesson-meta">
+                        <span>Full-Stack Track</span>
+                        <span>•</span>
+                        <span>Module 2: Web Engineering</span>
+                        <span>•</span>
+                        <span>45 min</span>
+                    </div>
+                    <div class="progress-bar-horizontal">
+                        <div class="progress-fill-horizontal"></div>
+                    </div>
+                    <span style="font-size: 14px; color: #a0a0a0;">35% complete • Last accessed 2 hours ago</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tracks Section -->
+        <div class="section">
+            <div class="section-header">
+                <h2>Your Learning Tracks</h2>
+                <a href="#" class="view-all">View All Lessons →</a>
+            </div>
+            <div class="tracks-grid">
+                <!-- Full-Stack Track -->
+                <div class="track-card">
+                    <div class="track-header">
+                        <div class="track-icon">💻</div>
+                        <div class="track-badge">In Progress</div>
+                    </div>
+                    <h3>Full-Stack Development</h3>
+                    <p class="track-description">Master modern web development, from React fundamentals to distributed systems architecture.</p>
+                    
+                    <div class="track-stats">
+                        <div class="stat">
+                            <div class="stat-value">14/40</div>
+                            <div class="stat-label">Lessons</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">23h</div>
+                            <div class="stat-label">Time Spent</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Overall Progress</span>
+                            <span class="progress-percentage">35%</span>
+                        </div>
+                        <div class="progress-bar-horizontal">
+                            <div class="progress-fill-horizontal"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- iOS Track -->
+                <div class="track-card">
+                    <div class="track-header">
+                        <div class="track-icon">📱</div>
+                        <div class="track-badge" style="background: rgba(96, 165, 250, 0.2); color: #60a5fa;">Not Started</div>
+                    </div>
+                    <h3>iOS Development</h3>
+                    <p class="track-description">Build professional iOS apps with Swift, SwiftUI, and modern architecture patterns.</p>
+                    
+                    <div class="track-stats">
+                        <div class="stat">
+                            <div class="stat-value">0/35</div>
+                            <div class="stat-label">Lessons</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">0h</div>
+                            <div class="stat-label">Time Spent</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Overall Progress</span>
+                            <span class="progress-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar-horizontal">
+                            <div class="progress-fill-horizontal" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="section">
+            <div class="section-header">
+                <h2>Recent Activity</h2>
+            </div>
+            <ul class="activity-list">
+                <li class="activity-item">
+                    <div class="activity-icon">✓</div>
+                    <div class="activity-content">
+                        <div class="activity-title">Completed: Lesson 4 - Component Composition</div>
+                        <div class="activity-meta">Full-Stack Track • Module 1 • 2 hours ago</div>
+                    </div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-icon">🎯</div>
+                    <div class="activity-content">
+                        <div class="activity-title">Achievement Unlocked: First Module Complete</div>
+                        <div class="activity-meta">Earned badge: Foundations Master • Yesterday</div>
+                    </div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-icon">✓</div>
+                    <div class="activity-content">
+                        <div class="activity-title">Completed: Lesson 3 - JavaScript Fundamentals</div>
+                        <div class="activity-meta">Full-Stack Track • Module 1 • 3 days ago</div>
+                    </div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-icon">🔥</div>
+                    <div class="activity-content">
+                        <div class="activity-title">7-Day Streak Milestone</div>
+                        <div class="activity-meta">Keep learning daily to maintain your streak! • 4 days ago</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

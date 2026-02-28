@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson: React State Management - VibeEngineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a14;
+            color: #e0e0e0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            background: #1a1a2e;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #a78bfa 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .lesson-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #c0c0c0;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #a78bfa 0%, #8b5cf6 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(167, 139, 250, 0.3);
+        }
+
+        /* Main Layout */
+        .lesson-container {
+            display: grid;
+            grid-template-columns: 1fr 400px 300px;
+            height: calc(100vh - 57px);
+            gap: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .left-panel {
+            background: #0a0a14;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .middle-panel {
+            background: #0a0a14;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .right-panel {
+            background: #1a1a2e;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        /* Video Player */
+        .video-container {
+            background: #000;
+            position: relative;
+            aspect-ratio: 16/9;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #2a2a3e 100%);
+            color: #606060;
+            font-size: 14px;
+        }
+
+        .video-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .play-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #a78bfa;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 45%;
+            background: #a78bfa;
+            border-radius: 2px;
+        }
+
+        .time-display {
+            font-size: 12px;
+            color: #c0c0c0;
+        }
+
+        /* Content Tabs */
+        .content-tabs {
+            display: flex;
+            gap: 0;
+            background: #1a1a2e;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            color: #808080;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: #a78bfa;
+            border-bottom-color: #a78bfa;
+        }
+
+        .tab:hover {
+            color: #c0c0c0;
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 24px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .content-area h2 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .content-area p {
+            color: #a0a0a0;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .content-area code {
+            background: #1a1a2e;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: #c792ea;
+        }
+
+        /* Code Editor */
+        .editor-header {
+            background: #1a1a2e;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .editor-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #c0c0c0;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            color: #808080;
+            cursor: pointer;
+            padding: 4px 8px;
+            font-size: 12px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #c0c0c0;
+        }
+
+        .code-editor {
+            background: #0f0f1a;
+            flex: 1;
+            padding: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow: auto;
+            color: #e0e0e0;
+        }
+
+        .code-line {
+            display: block;
+        }
+
+        .line-number {
+            display: inline-block;
+            width: 40px;
+            color: #404050;
+            user-select: none;
+        }
+
+        .keyword {
+            color: #c792ea;
+        }
+
+        .function {
+            color: #82aaff;
+        }
+
+        .string {
+            color: #c3e88d;
+        }
+
+        .comment {
+            color: #606070;
+            font-style: italic;
+        }
+
+        .console-output {
+            background: #0a0a14;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px;
+            min-height: 120px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: #10b981;
+        }
+
+        /* Progress Sidebar */
+        .progress-header {
+            margin-bottom: 24px;
+        }
+
+        .progress-header h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .progress-ring {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 16px;
+            position: relative;
+        }
+
+        .progress-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(#a78bfa 0% 60%, rgba(255, 255, 255, 0.1) 60% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-inner {
+            width: 64px;
+            height: 64px;
+            background: #1a1a2e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .lesson-outline {
+            list-style: none;
+        }
+
+        .lesson-outline h4 {
+            font-size: 14px;
+            color: #a0a0a0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .outline-item {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .outline-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .outline-item.active {
+            background: rgba(167, 139, 250, 0.2);
+            border-left: 3px solid #a78bfa;
+        }
+
+        .outline-item.completed {
+            opacity: 0.6;
+        }
+
+        .check-icon {
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .outline-text {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .outline-time {
+            font-size: 12px;
+            color: #606060;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .lesson-container {
+                grid-template-columns: 1fr 300px;
+            }
+
+            .middle-panel {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .lesson-container {
+                grid-template-columns: 1fr;
+            }
+
+            .right-panel {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <div class="top-nav">
+        <div class="logo">VibeEngineer</div>
+        <div class="lesson-title">Lesson 5: React State Management</div>
+        <div class="nav-actions">
+            <button class="btn btn-secondary">← Previous</button>
+            <button class="btn btn-primary">Next →</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="lesson-container">
+        <!-- Left Panel: Content & Video -->
+        <div class="left-panel">
+            <div class="video-container">
+                <div class="video-placeholder">
+                    🎥 Video Player (Instructor Walkthrough)
+                </div>
+                <div class="video-controls">
+                    <button class="play-btn">▶</button>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <span class="time-display">12:45 / 28:30</span>
+                </div>
+            </div>
+
+            <div class="content-tabs">
+                <button class="tab active">Overview</button>
+                <button class="tab">Exercises</button>
+                <button class="tab">Resources</button>
+                <button class="tab">Discussion</button>
+            </div>
+
+            <div class="content-area">
+                <h2>Understanding React State</h2>
+                <p>State is the heart of React applications. It represents data that changes over time and triggers re-renders when updated. In this lesson, we'll explore the <code>useState</code> hook and best practices for managing component state.</p>
+                
+                <h2>Key Concepts</h2>
+                <p><strong>Immutability:</strong> Never mutate state directly. Always create new objects/arrays when updating state.</p>
+                
+                <p><strong>Batching:</strong> React batches multiple state updates in event handlers for performance. This means multiple <code>setState</code> calls might result in a single re-render.</p>
+                
+                <p><strong>Functional Updates:</strong> When new state depends on previous state, use functional updates: <code>setState(prev => prev + 1)</code></p>
+            </div>
+        </div>
+
+        <!-- Middle Panel: Code Editor -->
+        <div class="middle-panel">
+            <div class="editor-header">
+                <span class="editor-title">App.tsx</span>
+                <div class="editor-actions">
+                    <button class="icon-btn">Reset</button>
+                    <button class="icon-btn">Format</button>
+                    <button class="btn btn-primary" style="padding: 6px 12px; font-size: 13px;">▶ Run Code</button>
+                </div>
+            </div>
+
+            <div class="code-editor">
+<span class="code-line"><span class="line-number">1</span> <span class="keyword">import</span> React, { useState } <span class="keyword">from</span> <span class="string">'react'</span></span>
+<span class="code-line"><span class="line-number">2</span> </span>
+<span class="code-line"><span class="line-number">3</span> <span class="keyword">export</span> <span class="keyword">function</span> <span class="function">Counter</span>() {</span>
+<span class="code-line"><span class="line-number">4</span>   <span class="keyword">const</span> [count, setCount] = <span class="function">useState</span>(<span class="string">0</span>)</span>
+<span class="code-line"><span class="line-number">5</span> </span>
+<span class="code-line"><span class="line-number">6</span>   <span class="comment">// Functional update pattern</span></span>
+<span class="code-line"><span class="line-number">7</span>   <span class="keyword">const</span> increment = () => {</span>
+<span class="code-line"><span class="line-number">8</span>     <span class="function">setCount</span>(prev => prev + <span class="string">1</span>)</span>
+<span class="code-line"><span class="line-number">9</span>   }</span>
+<span class="code-line"><span class="line-number">10</span> </span>
+<span class="code-line"><span class="line-number">11</span>   <span class="keyword">return</span> (</span>
+<span class="code-line"><span class="line-number">12</span>     <span class="string">&lt;div&gt;</span></span>
+<span class="code-line"><span class="line-number">13</span>       <span class="string">&lt;h1&gt;Count: {count}&lt;/h1&gt;</span></span>
+<span class="code-line"><span class="line-number">14</span>       <span class="string">&lt;button onClick={increment}&gt;</span></span>
+<span class="code-line"><span class="line-number">15</span>         Increment</span>
+<span class="code-line"><span class="line-number">16</span>       <span class="string">&lt;/button&gt;</span></span>
+<span class="code-line"><span class="line-number">17</span>     <span class="string">&lt;/div&gt;</span></span>
+<span class="code-line"><span class="line-number">18</span>   )</span>
+<span class="code-line"><span class="line-number">19</span> }</span>
+            </div>
+
+            <div class="console-output">
+                <div>✓ Code executed successfully</div>
+                <div>Component rendered: Counter</div>
+                <div>Current state: { count: 0 }</div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Progress Sidebar -->
+        <div class="right-panel">
+            <div class="progress-header">
+                <h3>Lesson Progress</h3>
+                <div class="progress-ring">
+                    <div class="progress-circle">
+                        <div class="progress-inner">60%</div>
+                    </div>
+                </div>
+                <p style="text-align: center; color: #a0a0a0; font-size: 14px;">3 of 5 sections complete</p>
+            </div>
+
+            <div class="lesson-outline">
+                <h4>Lesson Outline</h4>
+                <div class="outline-item completed">
+                    <span class="check-icon">✓</span>
+                    <div class="outline-text">
+                        <div>1. Introduction to State</div>
+                        <div class="outline-time">5 min</div>
+                    </div>
+                </div>
+                <div class="outline-item completed">
+                    <span class="check-icon">✓</span>
+                    <div class="outline-text">
+                        <div>2. useState Hook Basics</div>
+                        <div class="outline-time">8 min</div>
+                    </div>
+                </div>
+                <div class="outline-item active">
+                    <span>▶</span>
+                    <div class="outline-text">
+                        <div>3. Functional Updates</div>
+                        <div class="outline-time">12 min</div>
+                    </div>
+                </div>
+                <div class="outline-item">
+                    <span>○</span>
+                    <div class="outline-text">
+                        <div>4. Complex State Objects</div>
+                        <div class="outline-time">10 min</div>
+                    </div>
+                </div>
+                <div class="outline-item">
+                    <span>○</span>
+                    <div class="outline-text">
+                        <div>5. Practice Exercises</div>
+                        <div class="outline-time">15 min</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

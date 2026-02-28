@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeEngineer - Transform from Vibe Coder to Software Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #a78bfa 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #a78bfa;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #a78bfa 0%, #8b5cf6 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(167, 139, 250, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 0 120px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            background: linear-gradient(90deg, #ffffff 0%, #e0e0e0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #a0a0a0;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .hero .cta {
+            font-size: 18px;
+            padding: 16px 40px;
+        }
+
+        .hero-visual {
+            margin-top: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .code-preview {
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: left;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .code-line {
+            color: #a0a0a0;
+        }
+
+        .code-keyword {
+            color: #c792ea;
+        }
+
+        .code-function {
+            color: #82aaff;
+        }
+
+        .code-string {
+            color: #c3e88d;
+        }
+
+        /* Problem/Solution Section */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .problem-solution {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-top: 48px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(167, 139, 250, 0.2);
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: #a78bfa;
+        }
+
+        .card p {
+            color: #a0a0a0;
+            font-size: 16px;
+        }
+
+        /* Curriculum Overview */
+        .tracks {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .track-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .track-card h3 {
+            font-size: 28px;
+            margin-bottom: 16px;
+            color: #60a5fa;
+        }
+
+        .track-info {
+            display: flex;
+            gap: 24px;
+            margin: 16px 0;
+            font-size: 14px;
+            color: #a0a0a0;
+        }
+
+        .module-list {
+            list-style: none;
+            margin-top: 24px;
+        }
+
+        .module-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #c0c0c0;
+        }
+
+        /* Pricing */
+        .pricing {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+
+        .pricing-card.featured {
+            border-color: #a78bfa;
+            position: relative;
+        }
+
+        .pricing-card.featured::before {
+            content: "BEST VALUE";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #a78bfa;
+            color: white;
+            padding: 4px 16px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .price {
+            font-size: 48px;
+            font-weight: 800;
+            margin: 24px 0;
+        }
+
+        .price-period {
+            font-size: 16px;
+            color: #a0a0a0;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 24px 0;
+            text-align: left;
+        }
+
+        .features-list li {
+            padding: 8px 0;
+            color: #c0c0c0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 48px 0;
+            color: #606060;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .problem-solution,
+            .tracks,
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav>
+            <div class="logo">VibeEngineer</div>
+            <ul class="nav-links">
+                <li><a href="#curriculum">Curriculum</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <a href="#signup" class="btn-primary">Start Free Lesson</a>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Transform from Vibe Coder<br>to Software Engineer</h1>
+            <p>Master system design, architecture, and engineering fundamentals through project-based learning. No 4-year degree required.</p>
+            <a href="#signup" class="btn-primary cta">Start Free Lesson →</a>
+            
+            <div class="hero-visual">
+                <div class="code-preview">
+                    <div class="code-line"><span class="code-keyword">import</span> React <span class="code-keyword">from</span> <span class="code-string">'react'</span></div>
+                    <div class="code-line"></div>
+                    <div class="code-line"><span class="code-keyword">export</span> <span class="code-keyword">function</span> <span class="code-function">SystemDesign</span>() {</div>
+                    <div class="code-line">  <span class="code-keyword">return</span> (</div>
+                    <div class="code-line">    <span class="code-string">&lt;Architecture&gt;</span></div>
+                    <div class="code-line">      <span class="code-string">&lt;ScalableSystems /&gt;</span></div>
+                    <div class="code-line">      <span class="code-string">&lt;DistributedDatabases /&gt;</span></div>
+                    <div class="code-line">      <span class="code-string">&lt;Microservices /&gt;</span></div>
+                    <div class="code-line">    <span class="code-string">&lt;/Architecture&gt;</span></div>
+                    <div class="code-line">  )</div>
+                    <div class="code-line">}</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Problem/Solution Section -->
+    <div class="section">
+        <div class="container">
+            <h2 class="section-title">From Building to Engineering</h2>
+            <div class="problem-solution">
+                <div class="card">
+                    <h3>The Problem</h3>
+                    <p>You can build things, but struggle with system design interviews. Bootcamps taught you frameworks, but skipped the engineering depth.</p>
+                </div>
+                <div class="card">
+                    <h3>The Solution</h3>
+                    <p>VibeEngineer delivers rigorous engineering education: system design, architecture patterns, distributed systems, and scalability thinking.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Curriculum Overview -->
+    <div class="section" id="curriculum">
+        <div class="container">
+            <h2 class="section-title">Two Comprehensive Tracks</h2>
+            <div class="tracks">
+                <div class="track-card">
+                    <h3>Full-Stack Development</h3>
+                    <div class="track-info">
+                        <span>40 Lessons</span>
+                        <span>•</span>
+                        <span>80+ Hours</span>
+                    </div>
+                    <ul class="module-list">
+                        <li>Module 1: Foundations</li>
+                        <li>Module 2: Web Engineering</li>
+                        <li>Module 3: System Design</li>
+                        <li>Module 4: Advanced Architecture</li>
+                    </ul>
+                </div>
+                <div class="track-card">
+                    <h3>iOS Development</h3>
+                    <div class="track-info">
+                        <span>35 Lessons</span>
+                        <span>•</span>
+                        <span>70+ Hours</span>
+                    </div>
+                    <ul class="module-list">
+                        <li>Module 1: Swift & iOS Foundations</li>
+                        <li>Module 2: App Architecture</li>
+                        <li>Module 3: System Integration</li>
+                        <li>Module 4: Advanced iOS</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Section -->
+    <div class="section pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Simple, Transparent Pricing</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Monthly</h3>
+                    <div class="price">$50<span class="price-period">/month</span></div>
+                    <ul class="features-list">
+                        <li>Access to both tracks</li>
+                        <li>75+ interactive lessons</li>
+                        <li>System design modules</li>
+                        <li>Project-based learning</li>
+                        <li>Community access</li>
+                        <li>Cancel anytime</li>
+                    </ul>
+                    <a href="#signup" class="btn-primary">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Annual</h3>
+                    <div class="price">$250<span class="price-period">/year</span></div>
+                    <p style="color: #10b981; font-weight: 600; margin-top: -16px;">Save 58% ($350/year)</p>
+                    <ul class="features-list">
+                        <li>Access to both tracks</li>
+                        <li>75+ interactive lessons</li>
+                        <li>System design modules</li>
+                        <li>Project-based learning</li>
+                        <li>Community access</li>
+                        <li>Completion certificates</li>
+                    </ul>
+                    <a href="#signup" class="btn-primary">Get Started</a>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 32px; color: #a0a0a0;">30-day money-back guarantee • No hidden fees</p>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="section">
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title">Ready to Level Up?</h2>
+            <p style="font-size: 18px; color: #a0a0a0; margin-bottom: 32px;">Start with a free lesson. No credit card required.</p>
+            <a href="#signup" class="btn-primary cta">Start Free Lesson →</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 VibeEngineer. All rights reserved.</p>
+            <p style="margin-top: 8px;">Privacy Policy • Terms of Service • Contact</p>
+        </div>
+    </footer>
+</body>
+</html>

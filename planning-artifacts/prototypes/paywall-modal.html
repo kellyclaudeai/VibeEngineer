@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribe - VibeEngineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a14;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Modal Content */
+        .modal {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #c0c0c0;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            z-index: 10;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.1);
+        }
+
+        /* Modal Header */
+        .modal-header {
+            text-align: center;
+            padding: 48px 48px 32px;
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.1) 0%, rgba(96, 165, 250, 0.1) 100%);
+        }
+
+        .modal-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .modal-header h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #ffffff 0%, #e0e0e0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-header p {
+            font-size: 18px;
+            color: #a0a0a0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Social Proof */
+        .social-proof {
+            text-align: center;
+            padding: 16px;
+            background: rgba(167, 139, 250, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #a78bfa;
+            font-weight: 600;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 48px;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(167, 139, 250, 0.2);
+        }
+
+        .pricing-card.featured {
+            border-color: #a78bfa;
+            background: rgba(167, 139, 250, 0.1);
+        }
+
+        .pricing-card.featured::before {
+            content: "BEST VALUE";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #a78bfa 0%, #8b5cf6 100%);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .pricing-card.selected {
+            border-color: #a78bfa;
+            background: rgba(167, 139, 250, 0.15);
+        }
+
+        .plan-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .price {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .price-period {
+            font-size: 16px;
+            color: #a0a0a0;
+            font-weight: 400;
+        }
+
+        .savings-badge {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        .billing-note {
+            font-size: 13px;
+            color: #808080;
+            margin-top: 16px;
+        }
+
+        /* Features List */
+        .features-section {
+            margin-bottom: 40px;
+        }
+
+        .features-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: rgba(167, 139, 250, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a78bfa;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #c0c0c0;
+        }
+
+        /* CTA Button */
+        .cta-section {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .btn-subscribe {
+            background: linear-gradient(90deg, #a78bfa 0%, #8b5cf6 100%);
+            color: white;
+            padding: 16px 48px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            box-shadow: 0 8px 24px rgba(167, 139, 250, 0.3);
+        }
+
+        .btn-subscribe:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(167, 139, 250, 0.4);
+        }
+
+        /* Guarantee Badge */
+        .guarantee {
+            text-align: center;
+            padding: 24px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .guarantee-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .guarantee-text {
+            font-size: 14px;
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .modal-footer {
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 13px;
+            color: #808080;
+        }
+
+        .modal-footer a {
+            color: #a78bfa;
+            text-decoration: none;
+        }
+
+        .modal-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .pricing-cards,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-header {
+                padding: 32px 24px 24px;
+            }
+
+            .modal-header h2 {
+                font-size: 28px;
+            }
+
+            .pricing-section {
+                padding: 24px;
+            }
+
+            .price {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="modal-overlay">
+        <div class="modal">
+            <button class="close-btn">×</button>
+
+            <!-- Header -->
+            <div class="modal-header">
+                <div class="modal-icon">🚀</div>
+                <h2>Unlock Full Curriculum</h2>
+                <p>Transform from vibe coder to software engineer with our comprehensive, project-based learning platform</p>
+            </div>
+
+            <!-- Social Proof -->
+            <div class="social-proof">
+                ⭐ Join 1,247 engineers mastering software engineering fundamentals
+            </div>
+
+            <!-- Pricing -->
+            <div class="pricing-section">
+                <div class="pricing-cards">
+                    <!-- Monthly Plan -->
+                    <div class="pricing-card">
+                        <div class="plan-name">Monthly</div>
+                        <div class="price">
+                            $50<span class="price-period">/month</span>
+                        </div>
+                        <div class="billing-note">Billed monthly • Cancel anytime</div>
+                    </div>
+
+                    <!-- Annual Plan -->
+                    <div class="pricing-card featured selected">
+                        <div class="plan-name">Annual</div>
+                        <div class="price">
+                            $250<span class="price-period">/year</span>
+                        </div>
+                        <div class="savings-badge">Save $350/year (58% off)</div>
+                        <div class="billing-note">Billed annually • Best value</div>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="features-section">
+                    <h3>Everything Included</h3>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <strong>75+ Interactive Lessons</strong><br>
+                                Complete full-stack and iOS tracks
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <strong>System Design Modules</strong><br>
+                                Master distributed systems & architecture
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <strong>Project-Based Learning</strong><br>
+                                Build real applications, not just tutorials
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <strong>Interactive Code Editor</strong><br>
+                                Write and execute code in the browser
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <strong>Progress Tracking</strong><br>
+                                Monitor your learning journey
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <strong>Community Access</strong><br>
+                                Discord server with fellow engineers
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <strong>Completion Certificates</strong><br>
+                                Shareable proof of mastery
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <strong>Lifetime Updates</strong><br>
+                                All future content included
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guarantee -->
+                <div class="guarantee">
+                    <div class="guarantee-icon">🛡️</div>
+                    <div class="guarantee-text">30-Day Money-Back Guarantee</div>
+                    <div style="font-size: 13px; color: #808080; margin-top: 4px;">
+                        Try it risk-free. If you're not satisfied, we'll refund you. No questions asked.
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="cta-section">
+                    <button class="btn-subscribe">Subscribe to Annual Plan →</button>
+                    <div style="margin-top: 16px; font-size: 14px; color: #808080;">
+                        Secure checkout powered by Stripe
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+                <p>By subscribing, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></p>
+                <p style="margin-top: 8px;">Questions? <a href="#">Contact Support</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

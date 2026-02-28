@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum - VibeEngineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a14;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1a1a2e;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #a78bfa 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #c0c0c0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #a78bfa;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 48px 0 32px;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        /* Track Tabs */
+        .track-tabs {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .track-tab {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            padding: 20px 32px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 1;
+            text-align: center;
+        }
+
+        .track-tab:hover {
+            border-color: rgba(167, 139, 250, 0.3);
+        }
+
+        .track-tab.active {
+            background: rgba(167, 139, 250, 0.15);
+            border-color: #a78bfa;
+        }
+
+        .track-tab-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .track-tab-meta {
+            font-size: 14px;
+            color: #a0a0a0;
+        }
+
+        /* Module Section */
+        .module {
+            margin-bottom: 48px;
+        }
+
+        .module-header {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 24px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .module-header:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .module-title-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .module-number {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .module-info h3 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .module-meta {
+            font-size: 14px;
+            color: #a0a0a0;
+        }
+
+        .module-progress {
+            text-align: right;
+        }
+
+        .module-percentage {
+            font-size: 24px;
+            font-weight: 700;
+            color: #a78bfa;
+            margin-bottom: 4px;
+        }
+
+        .module-lessons-count {
+            font-size: 14px;
+            color: #a0a0a0;
+        }
+
+        /* Lesson List */
+        .lesson-list {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+            padding: 8px;
+        }
+
+        .lesson-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 8px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lesson-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(4px);
+            border-color: rgba(167, 139, 250, 0.5);
+        }
+
+        .lesson-card.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .lesson-card.locked:hover {
+            transform: none;
+        }
+
+        .lesson-status {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .lesson-status.completed {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .lesson-status.in-progress {
+            background: rgba(167, 139, 250, 0.2);
+            color: #a78bfa;
+        }
+
+        .lesson-status.not-started {
+            background: rgba(255, 255, 255, 0.1);
+            color: #606060;
+        }
+
+        .lesson-status.locked {
+            background: rgba(255, 255, 255, 0.05);
+            color: #404040;
+        }
+
+        .lesson-content {
+            flex: 1;
+        }
+
+        .lesson-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .lesson-number {
+            font-size: 14px;
+            color: #808080;
+            font-weight: 600;
+        }
+
+        .lesson-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .lesson-badge {
+            background: rgba(167, 139, 250, 0.2);
+            color: #a78bfa;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .lesson-description {
+            font-size: 14px;
+            color: #a0a0a0;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .lesson-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .lesson-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #c0c0c0;
+        }
+
+        .lesson-meta-info {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .lesson-duration {
+            font-size: 14px;
+            color: #a0a0a0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lesson-progress {
+            width: 80px;
+        }
+
+        .lesson-progress-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin-bottom: 4px;
+            overflow: hidden;
+        }
+
+        .lesson-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #a78bfa 0%, #60a5fa 100%);
+        }
+
+        .lesson-progress-text {
+            font-size: 11px;
+            color: #808080;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .track-tabs {
+                flex-direction: column;
+            }
+
+            .lesson-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .lesson-meta-info {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo">VibeEngineer</div>
+            <ul class="nav-links">
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#" class="active">Curriculum</a></li>
+                <li><a href="#">Progress</a></li>
+                <li><a href="#">Community</a></li>
+            </ul>
+            <div class="avatar">AZ</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Curriculum</h1>
+            <p style="color: #a0a0a0; font-size: 16px;">Choose your learning path and master engineering fundamentals</p>
+        </div>
+
+        <!-- Track Selection -->
+        <div class="track-tabs">
+            <div class="track-tab active">
+                <div class="track-tab-title">💻 Full-Stack Development</div>
+                <div class="track-tab-meta">40 Lessons • 80+ Hours</div>
+            </div>
+            <div class="track-tab">
+                <div class="track-tab-title">📱 iOS Development</div>
+                <div class="track-tab-meta">35 Lessons • 70+ Hours</div>
+            </div>
+        </div>
+
+        <!-- Module 1 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-title-section">
+                    <div class="module-number">1</div>
+                    <div class="module-info">
+                        <h3>Foundations</h3>
+                        <div class="module-meta">Master JavaScript, TypeScript, and modern development fundamentals</div>
+                    </div>
+                </div>
+                <div class="module-progress">
+                    <div class="module-percentage">80%</div>
+                    <div class="module-lessons-count">8 of 10 lessons</div>
+                </div>
+            </div>
+            <div class="lesson-list">
+                <!-- Completed Lesson -->
+                <div class="lesson-card">
+                    <div class="lesson-status completed">✓</div>
+                    <div class="lesson-content">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Lesson 1</span>
+                            <span class="lesson-title">JavaScript Fundamentals Review</span>
+                            <span class="lesson-badge">Free</span>
+                        </div>
+                        <div class="lesson-description">
+                            Deep dive into closures, prototypes, async/await, and modern ES6+ features you need to know.
+                        </div>
+                        <div class="lesson-tags">
+                            <span class="lesson-tag">JavaScript</span>
+                            <span class="lesson-tag">Fundamentals</span>
+                            <span class="lesson-tag">ES6+</span>
+                        </div>
+                    </div>
+                    <div class="lesson-meta-info">
+                        <div class="lesson-duration">⏱️ 45 min</div>
+                        <div class="lesson-progress">
+                            <div class="lesson-progress-bar">
+                                <div class="lesson-progress-fill" style="width: 100%;"></div>
+                            </div>
+                            <div class="lesson-progress-text">Complete</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- In Progress Lesson -->
+                <div class="lesson-card">
+                    <div class="lesson-status in-progress">▶</div>
+                    <div class="lesson-content">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Lesson 2</span>
+                            <span class="lesson-title">TypeScript Deep Dive</span>
+                        </div>
+                        <div class="lesson-description">
+                            Master advanced TypeScript features: generics, utility types, conditional types, and type inference.
+                        </div>
+                        <div class="lesson-tags">
+                            <span class="lesson-tag">TypeScript</span>
+                            <span class="lesson-tag">Type System</span>
+                            <span class="lesson-tag">Generics</span>
+                        </div>
+                    </div>
+                    <div class="lesson-meta-info">
+                        <div class="lesson-duration">⏱️ 60 min</div>
+                        <div class="lesson-progress">
+                            <div class="lesson-progress-bar">
+                                <div class="lesson-progress-fill" style="width: 35%;"></div>
+                            </div>
+                            <div class="lesson-progress-text">35%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Not Started Lesson -->
+                <div class="lesson-card">
+                    <div class="lesson-status not-started">○</div>
+                    <div class="lesson-content">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Lesson 3</span>
+                            <span class="lesson-title">Git & Version Control Mastery</span>
+                        </div>
+                        <div class="lesson-description">
+                            Beyond basics: rebasing, cherry-picking, bisecting, and advanced workflows for professional teams.
+                        </div>
+                        <div class="lesson-tags">
+                            <span class="lesson-tag">Git</span>
+                            <span class="lesson-tag">Version Control</span>
+                            <span class="lesson-tag">Workflow</span>
+                        </div>
+                    </div>
+                    <div class="lesson-meta-info">
+                        <div class="lesson-duration">⏱️ 50 min</div>
+                        <div class="lesson-progress">
+                            <div class="lesson-progress-bar">
+                                <div class="lesson-progress-fill" style="width: 0%;"></div>
+                            </div>
+                            <div class="lesson-progress-text">Not started</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-title-section">
+                    <div class="module-number" style="background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);">2</div>
+                    <div class="module-info">
+                        <h3>Web Engineering</h3>
+                        <div class="module-meta">React, Next.js, architecture patterns, and modern web development</div>
+                    </div>
+                </div>
+                <div class="module-progress">
+                    <div class="module-percentage">25%</div>
+                    <div class="module-lessons-count">2 of 8 lessons</div>
+                </div>
+            </div>
+            <div class="lesson-list">
+                <div class="lesson-card">
+                    <div class="lesson-status not-started">○</div>
+                    <div class="lesson-content">
+                        <div class="lesson-header">
+                            <span class="lesson-number">Lesson 11</span>
+                            <span class="lesson-title">React Component Architecture</span>
+                        </div>
+                        <div class="lesson-description">
+                            Build scalable component hierarchies with composition patterns, render props, and custom hooks.
+                        </div>
+                        <div class="lesson-tags">
+                            <span class="lesson-tag">React</span>
+                            <span class="lesson-tag">Components</span>
+                            <span class="lesson-tag">Architecture</span>
+                        </div>
+                    </div>
+                    <div class="lesson-meta-info">
+                        <div class="lesson-duration">⏱️ 55 min</div>
+                        <div class="lesson-progress">
+                            <div class="lesson-progress-bar">
+                                <div class="lesson-progress-fill" style="width: 0%;"></div>
+                            </div>
+                            <div class="lesson-progress-text">Not started</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 3 - Locked -->
+        <div class="module">
+            <div class="module-header" style="opacity: 0.6;">
+                <div class="module-title-section">
+                    <div class="module-number" style="background: rgba(255, 255, 255, 0.1);">🔒</div>
+                    <div class="module-info">
+                        <h3>System Design</h3>
+                        <div class="module-meta">Complete Module 2 to unlock • Distributed systems and scalability</div>
+                    </div>
+                </div>
+                <div class="module-progress">
+                    <div class="module-percentage">0%</div>
+                    <div class="module-lessons-count">0 of 12 lessons</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 4 - Locked -->
+        <div class="module">
+            <div class="module-header" style="opacity: 0.6;">
+                <div class="module-title-section">
+                    <div class="module-number" style="background: rgba(255, 255, 255, 0.1);">🔒</div>
+                    <div class="module-info">
+                        <h3>Advanced Architecture</h3>
+                        <div class="module-meta">Complete Module 3 to unlock • Microservices, deployment, and production systems</div>
+                    </div>
+                </div>
+                <div class="module-progress">
+                    <div class="module-percentage">0%</div>
+                    <div class="module-lessons-count">0 of 10 lessons</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
