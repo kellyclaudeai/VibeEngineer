@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import { ToastProvider } from '@/components/ToastProvider'
+import { NetworkStatus } from '@/components/NetworkStatus'
+import { Providers } from './providers'
 
 export const metadata: Metadata = {
   title: 'VibeEngineer - Master Full-Stack & iOS Development',
@@ -14,7 +17,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
-        {children}
+        <Providers>
+          <ToastProvider>
+            <NetworkStatus />
+            {children}
+          </ToastProvider>
+        </Providers>
       </body>
     </html>
   )
